@@ -6,8 +6,7 @@ const BLOCK_NAME_KEY: &str = "Name";
 const BLOCK_PROPS_KEY: &str = "Properties";
 
 
-#[derive(Debug)]
-#[derive(Clone)]
+#[derive(Debug, Clone, Hash)]
 pub struct BlockState {
     pub name: String,
     pub properties: BTreeMap<String, String>,

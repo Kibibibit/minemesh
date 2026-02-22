@@ -5,7 +5,7 @@ use std::{
 
 use crate::{
     types::{Vector2f, Vector3, Vector3f},
-    utils::DIRECTION_COUNT,
+    utils::DIRECTION_COUNT, world::block_state::BlockState,
 };
 
 pub const DIRECTION_NORMALS: [Vector3; DIRECTION_COUNT] = [
@@ -27,7 +27,7 @@ pub const DIRECTION_NORMALS_F: [Vector3f; DIRECTION_COUNT] = [
 ];
 
 pub struct MeshData {
-    pub surfaces: BTreeMap<String, MeshSurface>,
+    pub surfaces: BTreeMap<u64, MeshSurface>,
 }
 
 pub struct MeshSurface {
@@ -44,8 +44,8 @@ impl MeshData {
         }
     }
 
-    pub fn add_surface(&mut self, block_name: String, surface: MeshSurface) {
-        self.surfaces.insert(block_name, surface);
+    pub fn add_surface(&mut self, block_hash: u64, surface: MeshSurface) {
+        self.surfaces.insert(block_hash, surface);
     }
 
     pub fn write_to_file(&self, path: &str) {
@@ -66,7 +66,7 @@ impl MeshData {
             let surface_name = self.surfaces.keys().nth(surface_idx).unwrap();
             let surface = self.surfaces.get(surface_name).unwrap();
 
-            let surface_parsed_name = surface_name.split(":").nth(1).unwrap_or(surface_name);
+            let surface_parsed_name = format!("block_{}", surface_name);
 
             writeln!(obj_file, "# Surface: {}", surface_name)
                 .expect("Failed to write surface comment!");
